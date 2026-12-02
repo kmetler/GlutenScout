@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react'
 import { PRACTICES } from './practices.js'
+import { meals, reports } from './sample.js'
 import { readStored, writeStored } from './storage.js'
 
 // Who verified each kitchen practice, by reviewer type (example data — no backend).
@@ -45,6 +46,25 @@ export const VERIFIED_BY = {
   },
   'rice-bowl': {},
 }
+
+// The other example meals get their counts from what diners saw in the example reports, so
+// every meal works with the strictness filter. Staff-said claims don't count as seeing it.
+function tallyFromReports(mealId) {
+  const tally = {}
+  for (const report of reports.filter((r) => r.mealId === mealId)) {
+    for (const { label } of report.claims) {
+      if (/\((staff|restaurant) said\)$/.test(label)) continue
+      for (const [key, practice] of Object.entries(PRACTICES)) {
+        const side = practice.label === label ? 'yes' : practice.negative === label ? 'no' : null
+        if (!side) continue
+        const counts = ((tally[key] ??= {})[side] ??= {})
+        counts[report.reviewerType] = (counts[report.reviewerType] ?? 0) + 1
+      }
+    }
+  }
+  return tally
+}
+for (const meal of meals) VERIFIED_BY[meal.id] ??= tallyFromReports(meal.id)
 
 // Whose verifications count. Set by the diner with a filter — nothing to sign up for.
 export const STRICTNESS = [

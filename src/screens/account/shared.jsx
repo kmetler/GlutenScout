@@ -1,9 +1,11 @@
+import { NAMES_TYPES } from '../../data/variant.js'
 import { Link } from 'react-router-dom'
 import { Icon, Notice, ReviewerTag } from '../../components'
 import { REVIEWER_TYPES } from '../../data/practices.js'
 import { VERIFIER_TYPES } from '../../data/store.jsx'
 
-export const SETUP_STEPS = 3
+// Version A of the "Who verified it" test skips the report-order step.
+export const SETUP_STEPS = NAMES_TYPES ? 3 : 2
 
 // Matches only count from Celiac / Strict GF verifiers (reportStatus in store.jsx), so a
 // verifier who changes to another type is shown as not verifying.
@@ -46,7 +48,9 @@ export function reportOrderLabel(value) {
 
 // Applies the report-order setting to anything with a reviewerType.
 // Other sections can use this too, e.g. Meal detail's list of reports.
+// Version A of the "Who verified it" test doesn't show reviewer types, so it doesn't sort by them.
 export function applyReportOrder(items, order) {
+  if (!NAMES_TYPES) return items
   const strict = (item) => VERIFIER_TYPES.includes(item.reviewerType)
   if (order === 'strict-only') return items.filter(strict)
   if (order === 'newest') return items

@@ -22,7 +22,7 @@ export default function Filters() {
   const [filters, setDraft] = useState(discover.filters)
   const patch = (p) => setDraft((f) => ({ ...f, ...p }))
   const level = useStrictness()
-  const count = findMeals(filters, sort, level).length
+  const count = findMeals(filters, sort, discover.location, level).length
 
   const togglePractice = (key, on) =>
     patch({

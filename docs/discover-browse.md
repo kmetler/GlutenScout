@@ -23,7 +23,7 @@ How people find meals in the GlutenScout prototype, and why it works that way.
 **Why:** Pyper asked for exactly this. The rule is simple enough to explain in one sentence on the *How is this sorted?* screen, so nobody has to trust a hidden score.
 
 ### 3. Every result says its evidence in words
-**Chosen:** Inside each shared `MealCard` (its `evidence` line, in place of the plain "Last verified" line), one line with icon + words: a disagreement first ("Reports disagree about the fryer · verified 24 days ago"), then old evidence ("Last verified 217 days ago — call ahead before you go"), then nothing confirmed ("Only the restaurant's word so far · verified …"), otherwise "3 of 3 practices confirmed by diners · verified 4 days ago". Every version carries the age.
+**Chosen:** Inside each shared `MealCard` (its `evidence` line, in place of the plain "Last verified" line), one line with icon + words: a disagreement first ("Reports disagree about the fryer · verified 24 days ago"), then old evidence ("Last verified 217 days ago — call ahead before you go"), then nothing confirmed ("Only the restaurant's word so far · verified …"), otherwise "3 of 3 practices verified by diners · verified 4 days ago" (version B of the [Who verified it test](ab-test-verified-by.md) names the diners: "confirmed by 4 celiac and 2 strict GF diners"). Every version carries the age.
 **Why:** `MealCard` only shows 2 badges, so a disputed third practice could be missed. The line makes the most important fact visible without opening the meal, and never relies on color alone (design rule 5). Putting it inside the card (instead of under it) removed one line per result after team feedback that cards felt busy.
 
 ### 4. Disagreements are never hidden
@@ -46,7 +46,7 @@ How people find meals in the GlutenScout prototype, and why it works that way.
 **Chosen:** The search bar on Discover opens the Search screen. Search matches dish, restaurant, cuisine and practice names ("fryer" finds meals with a fryer badge). Recent searches and suggestions are tappable chips (recognition over recall). Results use the current sort.
 
 ### 8. Location is a simple area picker
-**Chosen:** *Use my current location* or pick/type an area. A notice says the example meals and distances are the same for every area in this prototype.
+**Chosen:** *Use my current location* or pick/type an area. Distances are worked out from the chosen area, and only places within 15 miles are listed, so an area like Salt Lake City has no meals yet. Community follows the same area, and saving a known home area in the profile moves Discover there.
 **Why:** Being honest that it's lo-fi, without building map or GPS features that aren't the core idea.
 
 ### 9. Section A keeps its own saved state
@@ -90,7 +90,7 @@ Unknown `/discover/...` paths go to Discover. Unknown restaurant ids go to the r
 - Link to Discover with search filled in: `/discover/search?q=tacos`.
 
 ## Left out on purpose
-- In-app maps, GPS and real distances. (*Directions* hands off to Google Maps.)
+- In-app maps, GPS and real road distances (positions are a made-up grid, and *Use my current location* picks Provo). (*Directions* hands off to Google Maps.)
 - Restaurant-level scores, menus, hours, photos, prices and reservations.
 - Cuisine, price or dietary filters other than gluten practices.
 - Ads, sponsored results and promotions.

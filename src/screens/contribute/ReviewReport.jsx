@@ -13,6 +13,8 @@ import {
 } from '../../components'
 import { findMeal } from '../../data/sample.js'
 import { useStore, VERIFIER_TYPES } from '../../data/store.jsx'
+import { NAMES_TYPES } from '../../data/variant.js'
+import { useDistance } from '../discover/discoverStore.js'
 import { ReportClaims } from './shared.jsx'
 
 function VoteList({ votes }) {
@@ -23,7 +25,7 @@ function VoteList({ votes }) {
         <li key={v.by} className="summary-block">
           <p className="t-reviewer-name">
             {v.name}
-            <ReviewerTag type={v.reviewerType} />
+            {NAMES_TYPES && <ReviewerTag type={v.reviewerType} />}
             {v.verifier && <span className="t-caption ink-secondary"> · verifier</span>}
           </p>
           {v.kind === 'match' ? (
@@ -47,6 +49,7 @@ function VoteList({ votes }) {
 }
 
 export default function ReviewReport() {
+  const distance = useDistance()
   const { reportId } = useParams()
   const navigate = useNavigate()
   const { state, actions, findReport, statusOf } = useStore()
@@ -55,7 +58,7 @@ export default function ReviewReport() {
   if (!report) return <Navigate to="/contribute/review" replace />
 
   const meal = findMeal(report.mealId)
-  const { status, matches } = statusOf(report)
+  const { status, matches, matchVotes } = statusOf(report)
   const votes = state.votes[report.id] ?? []
   const myVote = votes.find((v) => v.by === 'me')
   const isMine = report.author === 'me'
@@ -119,9 +122,9 @@ export default function ReviewReport() {
       <div className="section stack-2">
         <h2 className="t-section-header">{meal.name}</h2>
         <p className="t-meta ink-secondary">
-          {meal.restaurant} · {meal.distance}
+          {meal.restaurant} · {distance(meal)}
         </p>
-        <ReportStatus status={status} matches={matches} />
+        <ReportStatus status={status} matches={matches} matchVotes={matchVotes} />
         {status === 'conflict' && (
           <p className="t-body">
             Someone saw something different. Both reports stay visible while the moderation team

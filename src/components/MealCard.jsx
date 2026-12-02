@@ -3,6 +3,8 @@ import Icon from './Icon.jsx'
 import StarRating from './StarRating.jsx'
 import PrecautionBadge from './PrecautionBadge.jsx'
 import { ReviewerTag } from './ReviewCard.jsx'
+import { useStore } from '../data/store.jsx'
+import { useDistance } from '../screens/discover/discoverStore.js'
 
 // Meal / restaurant card, reused on browse, detail and saved screens.
 // Shows the dated evidence before the food rating, and says it can be opened ("See details").
@@ -21,6 +23,8 @@ export default function MealCard({
   ingredients,
   compact = false,
 }) {
+  const { rating, count } = useStore().ratingOf(meal.id)
+  const distance = useDistance()
   if (compact) {
     return (
       <Link className="meal-card meal-card--compact" to={to}>
@@ -46,7 +50,7 @@ export default function MealCard({
       <div className="meal-card__main">
         <h3 className="t-card-header">{meal.name}</h3>
         <p className="t-meta ink-secondary">
-          {meal.restaurant} · {meal.distance}
+          {meal.restaurant} · {distance(meal)}
         </p>
         {evidence ? (
           <p className={`meal-card__evidence t-meta is-${evidence.tone}`}>
@@ -64,8 +68,8 @@ export default function MealCard({
             {verifiedBy.tags.length ? (
               <>
                 <span className="ink-secondary">Verified by</span>
-                {verifiedBy.tags.map(({ type, count }) => (
-                  <ReviewerTag key={type} type={`${type} ×${count}`} />
+                {verifiedBy.tags.map(({ type, count: n }) => (
+                  <ReviewerTag key={type} type={`${type} ×${n}`} />
                 ))}
               </>
             ) : (
@@ -87,7 +91,7 @@ export default function MealCard({
           ))}
         </div>
         <div className="meal-card__foot">
-          <StarRating value={meal.rating} count={meal.reviewCount} size={14} />
+          <StarRating value={rating} count={count} size={14} />
           <span className="meal-card__more t-meta">
             See details
             <Icon name="chevron" size={16} />

@@ -14,9 +14,13 @@ import { REVIEWER_TYPES } from '../../data/practices.js'
 import { findRestaurant } from '../../data/sample.js'
 import { useAccount } from '../account/accountStore.js'
 import { applyReportOrder } from '../account/shared.jsx'
+import { useDistance } from '../discover/discoverStore.js'
 import { openDirections } from '../discover/shared.jsx'
+import { useStore } from '../../data/store.jsx'
+import { NAMES_TYPES } from '../../data/variant.js'
 import SafetyCheck from './SafetyCheck.jsx'
 import Ingredients from './Ingredients.jsx'
+import { mealIngredients } from '../../data/ingredients.js'
 import StrictnessFilter from '../discover/StrictnessFilter.jsx'
 import { useStrictness, withStrictness } from '../../data/verifiers.js'
 import { ReportItem, useMeal } from './shared.jsx'
@@ -32,10 +36,13 @@ export default function MealDetail() {
   const level = useStrictness()
   const meal = withStrictness(rawMeal, level)
   const { account, toggleSaved } = useAccount()
+  const { ratingOf } = useStore()
+  const distance = useDistance()
   const [type, setType] = useState('All')
   const [showAll, setShowAll] = useState(false)
   if (!meal) return <Navigate to="/discover" replace />
 
+  const { rating, count } = ratingOf(meal.id)
   const saved = account.saved.includes(meal.id)
   const restaurant = findRestaurant(meal.restaurantId)
   const visible = applyReportOrder(reports, account.reportOrder)
@@ -59,7 +66,7 @@ export default function MealDetail() {
           <div className="grow stack-2">
             <h2 className="t-business-name">{meal.name}</h2>
             <p className="t-meta ink-secondary">
-              {meal.restaurant} · {meal.distance}
+              {meal.restaurant} · {distance(meal)}
             </p>
           </div>
           <GhostButton
@@ -77,7 +84,7 @@ export default function MealDetail() {
             />
           )}
         </div>
-        <StarRating value={meal.rating} count={meal.reviewCount} />
+        <StarRating value={rating} count={count} />
       </div>
 
       <div className="band" />
@@ -89,15 +96,20 @@ export default function MealDetail() {
 
       <div className="band" />
 
-      <div className="section">
-        <Ingredients meal={meal} />
-      </div>
+      {/* Only some example meals have ingredient data yet; skip the section, not leave a gap. */}
+      {mealIngredients(meal.id) && (
+        <>
+          <div className="section">
+            <Ingredients meal={meal} />
+          </div>
 
-      <div className="band" />
+          <div className="band" />
+        </>
+      )}
 
       <div className="section stack-3">
         <h2 className="t-section-header">Reports · {visible.length}</h2>
-        {types.length > 1 && (
+        {NAMES_TYPES && types.length > 1 && (
           <FilterChips label="Reviewer type">
             <FilterChip selected={type === 'All'} onClick={() => setType('All')}>
               All

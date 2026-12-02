@@ -2,6 +2,7 @@ import { Link, Navigate, useParams } from 'react-router-dom'
 import { Button, ReportStatus, ReviewerTag, ScreenHeader, StarRating } from '../../components'
 import { findMeal } from '../../data/sample.js'
 import { useStore } from '../../data/store.jsx'
+import { NAMES_TYPES } from '../../data/variant.js'
 import { ReportClaims } from '../contribute/shared.jsx'
 import { useAccount } from './accountStore.js'
 import { findReviewer } from './data.js'
@@ -41,8 +42,12 @@ export default function ReviewerProfile() {
         </Button>
         <p className="t-caption ink-secondary">
           {following
-            ? `${firstName} is listed first in Community.`
-            : `People you follow are listed first in Community.`}
+            ? `You're following ${firstName}. They're at the top of your `
+            : `Follow ${firstName} to keep them at the top of your `}
+          <Link className="link" to="/account/community">
+            Community list
+          </Link>
+          .
         </p>
       </div>
 
@@ -55,7 +60,7 @@ export default function ReviewerProfile() {
         </div>
         {theirReports.map((report) => {
           const meal = findMeal(report.mealId)
-          const { status, matches } = statusOf(report)
+          const { status, matches, matchVotes } = statusOf(report)
           return (
             <div key={report.id} className="summary-block">
               <Link className="t-card-header link" to={`/meals/${report.mealId}`}>
@@ -64,9 +69,11 @@ export default function ReviewerProfile() {
               <p className="t-meta ink-secondary">{meal?.restaurant}</p>
               <p className="t-caption ink-secondary">
                 {report.name}
-                <ReviewerTag type={report.reviewerType} /> · Visited {report.date}
+                {NAMES_TYPES && <ReviewerTag type={report.reviewerType} />} · Visited {report.date}
               </p>
-              <ReportStatus status={status} matches={matches} />
+              {report.claims.length > 0 && (
+                <ReportStatus status={status} matches={matches} matchVotes={matchVotes} />
+              )}
               <ReportClaims claims={report.claims} />
               {report.rating != null && <StarRating value={report.rating} size={14} />}
               <p className="t-body">{report.body}</p>
@@ -91,7 +98,7 @@ export default function ReviewerProfile() {
             </Link>
             <p className="t-caption ink-secondary">
               Report by {report.name}
-              <ReviewerTag type={report.reviewerType} /> · Visited {report.date}
+              {NAMES_TYPES && <ReviewerTag type={report.reviewerType} />} · Visited {report.date}
             </p>
             <p className="t-body">
               {vote.kind === 'dispute'
