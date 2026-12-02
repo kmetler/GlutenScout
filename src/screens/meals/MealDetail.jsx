@@ -1,22 +1,25 @@
 import { useState } from 'react'
-import { Navigate } from 'react-router-dom'
+import { Link, Navigate } from 'react-router-dom'
 import {
-  ActionBar,
-  Button,
   FilterChip,
   FilterChips,
-  GhostButton,
   Icon,
+  Photo,
   ScreenHeader,
   StarRating,
 } from '../../components'
+import { mealPhoto } from '../../data/images.js'
 import { REVIEWER_TYPES } from '../../data/practices.js'
 import { findRestaurant } from '../../data/sample.js'
 import { useAccount } from '../account/accountStore.js'
 import { applyReportOrder } from '../account/shared.jsx'
+import { useDistance } from '../discover/discoverStore.js'
 import { openDirections } from '../discover/shared.jsx'
+import { useStore } from '../../data/store.jsx'
+import { NAMES_TYPES } from '../../data/variant.js'
 import SafetyCheck from './SafetyCheck.jsx'
 import Ingredients from './Ingredients.jsx'
+import { mealIngredients } from '../../data/ingredients.js'
 import StrictnessFilter from '../discover/StrictnessFilter.jsx'
 import { useStrictness, withStrictness } from '../../data/verifiers.js'
 import { ReportItem, useMeal } from './shared.jsx'
@@ -26,16 +29,19 @@ const PREVIEW_REPORTS = 3
 // The core screen, in the order a diner decides: the meal, then the safety check (status,
 // one row per kitchen practice, call ahead if anything is open), then ingredients and hidden
 // gluten (added after user testing), then the reports behind it.
-// Writing a report sits in the ActionBar so it's in reach without scrolling.
+// Writing a report sits in the action row under the title, next to Save and Directions.
 export default function MealDetail() {
   const { meal: rawMeal, reports, votes } = useMeal()
   const level = useStrictness()
   const meal = withStrictness(rawMeal, level)
   const { account, toggleSaved } = useAccount()
+  const { ratingOf } = useStore()
+  const distance = useDistance()
   const [type, setType] = useState('All')
   const [showAll, setShowAll] = useState(false)
   if (!meal) return <Navigate to="/discover" replace />
 
+  const { rating, count } = ratingOf(meal.id)
   const saved = account.saved.includes(meal.id)
   const restaurant = findRestaurant(meal.restaurantId)
   const visible = applyReportOrder(reports, account.reportOrder)
@@ -50,34 +56,43 @@ export default function MealDetail() {
     <>
       <ScreenHeader title={meal.restaurant} fallbackTo="/discover" />
 
-      <div className="meal-photo" aria-hidden="true">
-        <Icon name="image" size={22} />
-      </div>
+      <Photo className="meal-photo" src={mealPhoto(meal.id)} alt={meal.name} iconSize={28} eager />
 
       <div className="section stack-2">
-        <div className="meal-title">
-          <div className="grow stack-2">
-            <h2 className="t-business-name">{meal.name}</h2>
-            <p className="t-meta ink-secondary">
-              {meal.restaurant} · {meal.distance}
-            </p>
-          </div>
-          <GhostButton
-            icon="bookmark"
-            label={saved ? 'Saved' : 'Save'}
-            selected={saved}
+        <h2 className="t-business-name">{meal.name}</h2>
+        <p className="t-meta ink-secondary">
+          {meal.restaurant} · {distance(meal)}
+        </p>
+        <StarRating value={rating} count={count} />
+
+        {/* What you can do with this meal, in one row. Write report is tinted green so it
+            reads as an invitation, without competing with the page's green Call ahead. */}
+        <div className="meal-actions">
+          <button
+            type="button"
+            className={`btn meal-action${saved ? ' is-selected' : ''}`}
+            aria-pressed={saved}
             onClick={() => toggleSaved(meal.id)}
-          />
+          >
+            <Icon name="bookmark" />
+            {saved ? 'Saved' : 'Save'}
+          </button>
           {restaurant && (
-            <GhostButton
-              icon="directions"
-              label="Directions"
+            <button
+              type="button"
+              className="btn meal-action"
               aria-label={`Directions to ${meal.restaurant} (opens maps)`}
               onClick={() => openDirections(restaurant)}
-            />
+            >
+              <Icon name="directions" />
+              Directions
+            </button>
           )}
+          <Link className="btn meal-action meal-action--report" to={`/contribute/report/meal?meal=${meal.id}`}>
+            <Icon name="edit" />
+            Write report
+          </Link>
         </div>
-        <StarRating value={meal.rating} count={meal.reviewCount} />
       </div>
 
       <div className="band" />
@@ -89,15 +104,20 @@ export default function MealDetail() {
 
       <div className="band" />
 
-      <div className="section">
-        <Ingredients meal={meal} />
-      </div>
+      {/* Only some example meals have ingredient data yet; skip the section, not leave a gap. */}
+      {mealIngredients(meal.id) && (
+        <>
+          <div className="section">
+            <Ingredients meal={meal} />
+          </div>
 
-      <div className="band" />
+          <div className="band" />
+        </>
+      )}
 
       <div className="section stack-3">
         <h2 className="t-section-header">Reports · {visible.length}</h2>
-        {types.length > 1 && (
+        {NAMES_TYPES && types.length > 1 && (
           <FilterChips label="Reviewer type">
             <FilterChip selected={type === 'All'} onClick={() => setType('All')}>
               All
@@ -124,17 +144,13 @@ export default function MealDetail() {
         )}
 
         {!showAll && filtered.length > PREVIEW_REPORTS && (
-          <Button block onClick={() => setShowAll(true)}>
-            Show all {filtered.length}
-          </Button>
+          <button type="button" className="text-btn" onClick={() => setShowAll(true)}>
+            Show all {filtered.length} reports
+          </button>
         )}
       </div>
 
-      <ActionBar>
-        <Button variant="primary" block to={`/contribute/report/meal?meal=${meal.id}`}>
-          Ate this? Write a report
-        </Button>
-      </ActionBar>
+
     </>
   )
 }

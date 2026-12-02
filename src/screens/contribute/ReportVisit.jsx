@@ -25,9 +25,7 @@ export default function ReportVisit() {
     <>
       <ScreenHeader title={meal.name} backTo="/contribute/report/practices" />
       <div className="section stack-4">
-        <StepHeader step={3} total={REPORT_STEPS} title="When did you go?">
-          Kitchens change, so every report shows its visit date.
-        </StepHeader>
+        <StepHeader step={3} total={REPORT_STEPS} title="When did you go?" />
         <TextField
           label="Visit date"
           type="date"

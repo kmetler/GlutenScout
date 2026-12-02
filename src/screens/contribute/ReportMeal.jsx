@@ -33,8 +33,7 @@ export default function ReportMeal() {
         <StepHeader step={1} total={REPORT_STEPS} title="Which meal did you have?" />
         {draftMeal && (
           <Notice>
-            You have an unfinished report for <b>{draftMeal.name}</b>. Pick it again to continue,
-            or pick another meal to start over.
+            Unfinished report: <b>{draftMeal.name}</b>. Pick it to continue.
           </Notice>
         )}
         <TextField

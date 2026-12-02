@@ -1,7 +1,10 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ActionBar, Button, ScreenHeader, StepHeader, TextField } from '../../components'
+import { ActionBar, Button, Photo, ScreenHeader, StepHeader, TextField } from '../../components'
+import { uiImage } from '../../data/images.js'
+import { matchArea } from '../../data/sample.js'
 import { useStore } from '../../data/store.jsx'
+import { discoverActions } from '../discover/discoverStore.js'
 import { SETUP_STEPS } from './shared.jsx'
 
 export const NAME_MAX = 24
@@ -25,6 +28,8 @@ export default function SetupAbout() {
 
   const next = () => {
     actions.updateProfile({ name: name.trim(), location: location.trim() || user.location })
+    const area = matchArea(location)
+    if (area && location.trim() !== user.location) discoverActions.setLocation(area)
     navigate('/account/setup/type')
   }
 
@@ -32,9 +37,8 @@ export default function SetupAbout() {
     <>
       <ScreenHeader title="Set up profile" backTo="/account" />
       <div className="section stack-4">
-        <StepHeader step={1} total={SETUP_STEPS} title="About you">
-          This is what other diners see next to your reports.
-        </StepHeader>
+        <Photo className="feature-photo feature-photo--wide" src={uiImage('setup-welcome')} eager />
+        <StepHeader step={1} total={SETUP_STEPS} title="About you" />
         <TextField
           label="Name on reports"
           placeholder="e.g. Maya R."
@@ -48,7 +52,6 @@ export default function SetupAbout() {
         <TextField
           label="Home area"
           value={location}
-          hint="Used to show reviewers and meals near you."
           onChange={(e) => setLocation(e.target.value)}
         />
       </div>

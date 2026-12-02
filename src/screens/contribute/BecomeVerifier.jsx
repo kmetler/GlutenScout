@@ -44,8 +44,8 @@ export default function BecomeVerifier() {
       <div className="section stack-3">
         <h2 className="t-section-header">Help confirm reports</h2>
         <p className="t-body">
-          Verifiers compare other people's reports with their own visits. A report is confirmed
-          when {MATCHES_NEEDED} verifiers say it matches.
+          Compare other people's reports with your own visits. {MATCHES_NEEDED} verifier matches
+          confirm a report.
         </p>
       </div>
 
@@ -56,12 +56,10 @@ export default function BecomeVerifier() {
         <ReviewerTypeSetting label="How do you eat gluten-free?" />
         {reviewerType && !eligible && (
           <Notice>
-            Verifiers are celiac or strict gluten-free diners, because they check kitchens most
-            closely. You can still write reports and flag conflicts. If your profile is wrong,{' '}
-            <Link className="link" to="/account">
-              change it in Account
+            Verifiers are celiac or strict gluten-free diners.{' '}
+            <Link className="link" to="/account/settings/type">
+              Change reviewer type
             </Link>
-            .
           </Notice>
         )}
       </div>

@@ -1,9 +1,9 @@
 import { Link, Navigate, useNavigate } from 'react-router-dom'
-import { ActionBar, Button, Notice, ScreenHeader, StarRating, StepHeader } from '../../components'
+import { ActionBar, Button, ScreenHeader, StarRating, StepHeader } from '../../components'
 import { findMeal } from '../../data/sample.js'
 import { answerLabel, claimsFromAnswers, PRACTICES, practicesForMeal, SEEN_ANSWERS } from '../../data/practices.js'
 import { formatISO } from '../../data/dates.js'
-import { MATCHES_NEEDED, useStore } from '../../data/store.jsx'
+import { useStore } from '../../data/store.jsx'
 import { REPORT_STEPS, ReportClaims } from './shared.jsx'
 
 function SummaryBlock({ title, editTo, children }) {
@@ -70,10 +70,6 @@ export default function ReportReview() {
           <p className="t-body">{draft.notes.trim() || <span className="ink-secondary">No notes</span>}</p>
         </SummaryBlock>
 
-        <Notice icon="clock">
-          Your report shows as <b>Pending</b> until {MATCHES_NEEDED} celiac or strict gluten-free
-          verifiers say it matches their visit.
-        </Notice>
       </div>
       <ActionBar>
         <Button variant="primary" block onClick={submit}>

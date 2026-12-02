@@ -63,15 +63,6 @@
   flex-wrap: wrap;
 }
 
-.tour-art {
-  display: grid;
-  place-items: center;
-  height: calc(var(--space-16) * 2);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  color: var(--ink-secondary);
-}
-
 .example-row {
   padding: var(--space-3) 0;
   border-bottom: 1px solid var(--divider);

@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { ActionBar, Button, ScreenHeader, TextField } from '../../components'
+import { matchArea } from '../../data/sample.js'
 import { useStore } from '../../data/store.jsx'
 import { useGoBackTo } from '../../data/navHistory.js'
+import { discoverActions } from '../discover/discoverStore.js'
 import { NAME_MAX, nameError } from './SetupAbout.jsx'
 
 export default function EditProfile() {
@@ -15,6 +17,8 @@ export default function EditProfile() {
 
   const save = () => {
     actions.updateProfile({ name: name.trim(), location: location.trim() || user.location })
+    const area = matchArea(location)
+    if (area && location.trim() !== user.location) discoverActions.setLocation(area)
     goBackTo('/account/settings', { message: 'Name and home area saved.' })
   }
 
@@ -34,7 +38,6 @@ export default function EditProfile() {
         <TextField
           label="Home area"
           value={location}
-          hint="Used to show reviewers and meals near you."
           onChange={(e) => setLocation(e.target.value)}
         />
         <p className="t-caption ink-secondary">

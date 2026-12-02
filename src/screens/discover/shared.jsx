@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Icon, MealCard } from '../../components'
+import { NAMES_TYPES } from '../../data/variant.js'
 import { ageText, evidenceOf } from './evidence.js'
 import { mealVerifiers, strictnessOf, useStrictness, withStrictness } from '../../data/verifiers.js'
 import { useDiscover } from './discoverStore.js'
@@ -45,7 +46,9 @@ export function MealResult({ meal }) {
   const level = useStrictness()
   const shown = withStrictness(meal, level)
   const tags = mealVerifiers(meal, level)
-  const verifiedBy = tags && { tags, none: `Not verified by ${strictnessOf(level).phrase} yet` }
+  // Version A of the "Who verified it" test (data/variant.js) never names reviewer types.
+  const verifiedBy =
+    NAMES_TYPES && tags && { tags, none: `Not verified by ${strictnessOf(level).phrase} yet` }
   return (
     <MealCard
       meal={shown}
@@ -78,7 +81,7 @@ export function DiscoverTop({ view = 'meals' }) {
   return (
     <>
       <div className="discover-top">
-        <h1 className="t-section-header">Find meals you can check before you go</h1>
+        <h1 className="t-section-header">Find gluten-free meals</h1>
       </div>
       <div className="discover-search">
         <SearchLink hero />

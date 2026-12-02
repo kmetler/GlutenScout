@@ -37,7 +37,7 @@ export function ReviewerTally({ tally }) {
 // stands in peer review. The practices it mentions are already counted in the safety check.
 export function ReportItem({ report }) {
   const { state, statusOf } = useStore()
-  const { status, matches } = statusOf(report)
+  const { status, matches, matchVotes } = statusOf(report)
   const disputes = (state.votes[report.id] ?? []).filter((v) => v.kind === 'dispute')
   const isMine = report.author === 'me'
 
@@ -63,12 +63,17 @@ export function ReportItem({ report }) {
           </span>
         </p>
       ))}
-      <div className="report-item__foot">
-        <ReportStatus status={status} matches={matches} />
-        <Link className="text-btn t-meta" to={`/contribute/review/${report.id}`}>
-          {isMine ? 'Who checked it' : 'Check this report'}
-        </Link>
-      </div>
+      {/* Plain reviews with no kitchen claims have nothing to peer-review. */}
+      {(report.claims.length > 0 || isMine) && (
+        <div className="report-item__foot">
+          {report.claims.length > 0 && (
+            <ReportStatus status={status} matches={matches} matchVotes={matchVotes} />
+          )}
+          <Link className="text-btn t-meta" to={`/contribute/review/${report.id}`}>
+            {isMine ? 'Who checked it' : 'Check this report'}
+          </Link>
+        </div>
+      )}
     </div>
   )
 }

@@ -1,122 +1,59 @@
-import { useState } from 'react'
-import { Button, ConfirmDialog, Icon, MealCard, Notice } from '../../components'
+import { Link } from 'react-router-dom'
+import { Button, Icon, Illustration, Photo, ScreenHeader } from '../../components'
+import { mealPhoto, uiImage } from '../../data/images.js'
 import { findMeal } from '../../data/sample.js'
-import { PRACTICES } from '../../data/practices.js'
 import { useAccount } from './accountStore.js'
 import { daysSince } from './data.js'
 
 // Evidence older than this is flagged on saved meals (research insight #2: recency matters).
 export const STALE_AFTER_DAYS = 90
 
-// What's worth checking before going back to a saved meal, in words. null if nothing.
-export function savedStatus(meal) {
-  const age = daysSince(meal.lastVerified)
-  const disputed = meal.precautions
-    .filter((p) => p.state === 'conflict')
-    .map((p) => (PRACTICES[p.key]?.label ?? p.label).replace(/\?$/, '').toLowerCase())
-  if (age != null && age > STALE_AFTER_DAYS) {
-    return `Last verified ${age} days ago. Kitchens and staff change, so call ahead before you go.`
-  }
-  if (disputed.length) {
-    return `Reports disagree about the ${disputed.join(' and the ')}. Call ahead to ask.`
-  }
-  return null
-}
-
+// Saved meals are ones a diner already decided on, so the tab is just the meals: photo and
+// name, tap for everything else. The one thing kept is a small flag when the evidence has
+// changed since (old, or reports now disagree), so a saved meal never looks fine when it isn't.
 export function needsCheck(meal) {
-  return savedStatus(meal) != null
+  const age = daysSince(meal.lastVerified)
+  return (age != null && age > STALE_AFTER_DAYS) || meal.precautions.some((p) => p.state === 'conflict')
 }
 
-// Saved meals, shown on the My Meals tab. Meals worth a check come first, so they're not missed.
-export function SavedMealList() {
-  const { account, toggleSaved } = useAccount()
-  const [removed, setRemoved] = useState(null)
-  const [confirming, setConfirming] = useState(null)
+export default function SavedMeals() {
+  const { account } = useAccount()
   const meals = account.saved.map(findMeal).filter(Boolean)
-  const ordered = [...meals.filter(needsCheck), ...meals.filter((m) => !needsCheck(m))]
-
-  const remove = (meal) => {
-    toggleSaved(meal.id)
-    setRemoved(meal)
-    setConfirming(null)
-  }
 
   return (
     <>
-      {removed && (
-        <Notice icon="check">
-          <div className="row row--between row--wrap">
-            <span>Removed {removed.name}.</span>
-            <button
-              type="button"
-              className="text-btn"
-              onClick={() => {
-                toggleSaved(removed.id)
-                setRemoved(null)
-              }}
-            >
-              Undo
-            </button>
-          </div>
-        </Notice>
-      )}
+      <ScreenHeader title="Saved" back={false} />
 
-      {ordered.length > 0 ? (
-        <div>
-          <p className="t-body ink-secondary">
-            Meals with old or disputed evidence are listed first.
-          </p>
-          {ordered.map((meal) => {
-            const status = savedStatus(meal)
+      {meals.length > 0 ? (
+        <ul className="saved-grid" aria-label="Saved meals">
+          {meals.map((meal) => {
+            const flag = needsCheck(meal)
             return (
-              <div key={meal.id} className="saved-item">
-                <MealCard meal={meal} to={`/meals/${meal.id}`} />
-                <p className={`saved-item__status t-meta${status ? '' : ' is-current'}`}>
-                  <Icon name={status ? 'triangle' : 'clock'} size={15} />
-                  <span>
-                    {status ??
-                      `Verified within the last ${STALE_AFTER_DAYS} days with no disagreements.`}
+              <li key={meal.id}>
+                <Link className="saved-tile" to={`/meals/${meal.id}`}>
+                  <span className="saved-tile__media">
+                    <Photo className="saved-tile__photo" src={mealPhoto(meal.id, 'thumb')} />
+                    {flag && (
+                      <span className="saved-tile__flag">
+                        <Icon name="triangle" size={14} />
+                        Check again
+                      </span>
+                    )}
                   </span>
-                </p>
-                <div className="row row--wrap">
-                  {status && (
-                    <Button to={`/contribute/call/${meal.id}`}>
-                      <Icon name="phone" />
-                      Call ahead
-                    </Button>
-                  )}
-                  <button
-                    type="button"
-                    className="text-btn"
-                    aria-label={`Remove ${meal.name} from saved`}
-                    onClick={() => setConfirming(meal)}
-                  >
-                    Remove
-                  </button>
-                </div>
-              </div>
+                  <span className="saved-tile__name t-card-header">{meal.name}</span>
+                  <span className="t-meta ink-secondary">{meal.restaurant}</span>
+                </Link>
+              </li>
             )
           })}
-        </div>
+        </ul>
       ) : (
-        <div className="stack-3">
-          <p className="t-body ink-secondary">
-            Save a meal from its page to keep it here. We'll point out when its evidence gets old
-            or reports start to disagree.
-          </p>
+        <div className="section stack-4">
+          <Illustration src={uiImage('empty-saved')}>No saved meals yet.</Illustration>
+          <Button variant="primary" block to="/discover">
+            Find meals
+          </Button>
         </div>
-      )}
-
-      {confirming && (
-        <ConfirmDialog
-          title={`Remove ${confirming.name}?`}
-          confirmLabel="Yes, remove it"
-          cancelLabel="No, keep it"
-          onConfirm={() => remove(confirming)}
-          onCancel={() => setConfirming(null)}
-        >
-          It will no longer be in your saved meals. You can save it again from its page.
-        </ConfirmDialog>
       )}
     </>
   )

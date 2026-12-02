@@ -1,7 +1,8 @@
 import { Navigate } from 'react-router-dom'
-import { Button, Icon, Notice, ReviewCard, ScreenHeader } from '../../components'
+import { Button, Icon, ReviewCard, ScreenHeader } from '../../components'
 import { formatISO, todayISO } from '../../data/dates.js'
 import { useStore, VERIFIER_TYPES } from '../../data/store.jsx'
+import { NAMES_TYPES } from '../../data/variant.js'
 import { useAccount } from './accountStore.js'
 import { isActiveVerifier, reportOrderLabel } from './shared.jsx'
 
@@ -33,14 +34,10 @@ export default function SetupDone() {
         >
           Your notes about the meal and the kitchen go here.
         </ReviewCard>
-        <p className="t-meta ink-secondary">
-          Reports on meals: {reportOrderLabel(account.reportOrder)}
-        </p>
-        {canVerify && (
-          <Notice>
-            As a {user.reviewerType} diner, you can become a verifier and help confirm other
-            people's reports.
-          </Notice>
+        {NAMES_TYPES && (
+          <p className="t-meta ink-secondary">
+            Reports on meals: {reportOrderLabel(account.reportOrder)}
+          </p>
         )}
       </div>
       <div className="section stack-2">
@@ -52,9 +49,6 @@ export default function SetupDone() {
             Become a verifier
           </Button>
         )}
-        <Button block to="/account">
-          Back to Account
-        </Button>
       </div>
     </>
   )

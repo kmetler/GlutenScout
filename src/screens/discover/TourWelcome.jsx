@@ -1,5 +1,7 @@
+import { NAMES_TYPES } from '../../data/variant.js'
 import { useGoBackTo } from '../../data/navHistory.js'
-import { ActionBar, Button, Icon, ScreenHeader, StepHeader } from '../../components'
+import { ActionBar, Button, Photo, ScreenHeader, StepHeader } from '../../components'
+import { uiImage } from '../../data/images.js'
 import { useDiscover } from './discoverStore.js'
 
 // Tour step 1 of 3. Optional: offered on Home, skippable on every step.
@@ -30,9 +32,7 @@ export default function TourWelcome() {
           A restaurant can handle one dish carefully and another not. GlutenScout shows evidence
           for each dish on its own.
         </StepHeader>
-        <div className="tour-art" aria-hidden="true">
-          <Icon name="meal" size={40} />
-        </div>
+        <Photo className="feature-photo" src={uiImage('tour-1-meals')} iconSize={40} eager />
         <ul className="list-plain t-body stack-2">
           <li>
             <b>See how it was made</b> — the dedicated fryer, the glove change, the separate prep
@@ -42,8 +42,10 @@ export default function TourWelcome() {
             <b>See when</b> — every claim has a “last verified” date.
           </li>
           <li>
-            <b>See who</b> — every report shows whether the reviewer is Celiac, Strict GF or
-            Gluten-sensitive.
+            <b>See who</b> —{' '}
+            {NAMES_TYPES
+              ? 'every report shows whether the reviewer is Celiac, Strict GF or Gluten-sensitive.'
+              : 'every report shows which diner wrote it and when they visited.'}
           </li>
         </ul>
         <p className="t-body ink-secondary">

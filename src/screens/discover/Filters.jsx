@@ -22,7 +22,7 @@ export default function Filters() {
   const [filters, setDraft] = useState(discover.filters)
   const patch = (p) => setDraft((f) => ({ ...f, ...p }))
   const level = useStrictness()
-  const count = findMeals(filters, sort, level).length
+  const count = findMeals(filters, sort, discover.location, level).length
 
   const togglePractice = (key, on) =>
     patch({
@@ -80,7 +80,6 @@ export default function Filters() {
       <div className="section stack-4">
         <div><fieldset className="fieldset-plain stack-2">
           <legend className="t-section-header">Last verified</legend>
-          <p className="t-body ink-secondary">Kitchens and staff change, so newer evidence counts for more.</p>
           <FilterChips label="Last verified" wrap>
             <FilterChip
               selected={filters.verifiedWithin == null}
@@ -102,10 +101,7 @@ export default function Filters() {
 
         <div><fieldset className="fieldset-plain stack-2">
           <legend className="t-section-header">Kitchen practices</legend>
-          <p className="t-body ink-secondary">
-            Only show meals where diners confirmed these. Practices that reports disagree on
-            don’t count.
-          </p>
+          <p className="t-body ink-secondary">Confirmed by diners</p>
           <div>
             {FILTER_PRACTICES.map((key) => (
               <Checkbox

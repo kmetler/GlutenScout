@@ -27,7 +27,7 @@ export default function HowSorted() {
           Meals where reports disagree are never hidden. We’d rather tell you about a possible
           risk than leave it out.
         </p>
-        <Button to="/discover/filters">Change sort and filters</Button>
+        <Button variant="primary" to="/discover/filters">Change sort and filters</Button>
       </div>
 
       <div className="band" />

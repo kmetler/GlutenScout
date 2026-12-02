@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { ActionBar, Button, ScreenHeader } from '../../components'
+import { ActionBar, Button, Illustration, ScreenHeader } from '../../components'
+import { uiImage } from '../../data/images.js'
 import { useStore } from '../../data/store.jsx'
 import { ReportRow } from './shared.jsx'
 
@@ -16,9 +17,9 @@ export default function MyReports() {
           <ReportRow key={r.id} report={r} />
         ))}
         {!mine.length && (
-          <p className="t-body ink-secondary">
+          <Illustration src={uiImage('empty-reports')}>
             You haven't written a report yet. Reports from your visits help others decide.
-          </p>
+          </Illustration>
         )}
       </div>
 

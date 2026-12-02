@@ -1,3 +1,4 @@
+import { NAMES_TYPES } from '../../data/variant.js'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
@@ -62,17 +63,17 @@ export const REPORT_STEPS = 5
 export function ReportRow({ report }) {
   const { statusOf } = useStore()
   const meal = findMeal(report.mealId)
-  const { status, matches } = statusOf(report)
+  const { status, matches, matchVotes } = statusOf(report)
   return (
     <Link className="list-row" to={`/contribute/review/${report.id}`}>
       <span className="list-row__main stack-2">
         <span className="list-row__title t-card-header">{meal?.name}</span>
         <span className="list-row__detail t-meta ink-secondary">
           {report.name}
-          <ReviewerTag type={report.reviewerType} /> · {report.date}
+          {NAMES_TYPES && <ReviewerTag type={report.reviewerType} />} · {report.date}
         </span>
         <span>
-          <ReportStatus status={status} matches={matches} />
+          <ReportStatus status={status} matches={matches} matchVotes={matchVotes} />
         </span>
       </span>
       <span className="list-row__chevron">

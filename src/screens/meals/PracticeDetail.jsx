@@ -9,7 +9,8 @@ import {
 } from '../../components'
 import { PRACTICES } from '../../data/practices.js'
 import { useStore } from '../../data/store.jsx'
-import { evidenceSummary, mealEvidence, practiceRows, STATE_WORDS } from './evidence.js'
+import { NAMES_TYPES } from '../../data/variant.js'
+import { evidenceSummary, mealEvidence, practiceRows, stateWords } from './evidence.js'
 import { practiceTally, useStrictness } from '../../data/verifiers.js'
 import { ReviewerTally, useMeal } from './shared.jsx'
 
@@ -31,14 +32,14 @@ function what(item, practice) {
 
 function EvidenceRow({ item, practice, tone, icon }) {
   const { statusOf } = useStore()
-  const { status, matches } = statusOf(item.report)
+  const { status, matches, matchVotes } = statusOf(item.report)
   return (
     <li className={`event event--${tone}`}>
       <Icon name={icon} />
       <div className="event__main grow">
         <p className="t-reviewer-name">
           {item.name}
-          <ReviewerTag type={item.reviewerType} />
+          {NAMES_TYPES && <ReviewerTag type={item.reviewerType} />}
         </p>
         <p className="t-caption ink-secondary">
           {item.dateLabel} {item.date}
@@ -47,7 +48,7 @@ function EvidenceRow({ item, practice, tone, icon }) {
         {item.note && <p className="t-body">“{item.note}”</p>}
         {item.how !== 'different' && (
           <p>
-            <ReportStatus status={status} matches={matches} />
+            <ReportStatus status={status} matches={matches} matchVotes={matchVotes} />
           </p>
         )}
         <Link className="text-btn" to={`/contribute/review/${item.report.id}`}>
@@ -91,15 +92,12 @@ export default function PracticeDetail() {
           </p>
         </div>
         <div>
-          <PrecautionBadge state={state}>{STATE_WORDS[state]}</PrecautionBadge>
+          <PrecautionBadge state={state}>{stateWords({ ...row, state })}</PrecautionBadge>
         </div>
         {hasTally && (
           <div className="stack-2">
             <h3 className="t-card-header">What diners reported</h3>
             <p className="t-body"><ReviewerTally tally={tally} /></p>
-            {!row.items.length && (
-              <p className="t-caption ink-secondary">Only summary counts are available for these reports.</p>
-            )}
           </div>
         )}
         {(!hasTally || row.items.length > 0) && (
@@ -139,12 +137,12 @@ export default function PracticeDetail() {
           {hasTally || row.items.length ? 'Ask the restaurant yourself' : 'Nobody has reported on this yet'}
         </h2>
         <p className="t-body">“{practice.question}”</p>
-        <Button block to={`/contribute/call/${meal.id}`}>
+        <Button variant="primary" block to={`/contribute/call/${meal.id}`}>
           <Icon name="phone" />
-          Open the call-ahead script
+          Call ahead
         </Button>
         <Button block to={`/contribute/report/meal?meal=${meal.id}`}>
-          Saw it yourself? Write a report
+          Write a report
         </Button>
       </div>
     </>

@@ -5,7 +5,8 @@ import { Checkbox, ConfirmDialog, ListRow, Notice, ScreenHeader } from '../../co
 import { useStore } from '../../data/store.jsx'
 import { discoverActions } from '../discover/discoverStore.js'
 import { useAccount } from './accountStore.js'
-import { isActiveVerifier, ReportOrderPicker } from './shared.jsx'
+import { NAMES_TYPES } from '../../data/variant.js'
+import { ReportOrderPicker } from './shared.jsx'
 
 const ALERTS = [
   { key: 'savedReports', label: 'A saved meal gets a new report' },
@@ -49,21 +50,18 @@ export default function Settings() {
           title="Reviewer type"
           detail={user.reviewerType ?? 'Not set'}
         />
-        <ListRow
-          to="/contribute/verifier"
-          title="Verifier"
-          detail={isActiveVerifier(user) ? 'You’re a verifier' : 'Not a verifier'}
-        />
       </div>
 
-      <div className="band" />
+      {NAMES_TYPES && (
+        <>
+          <div className="band" />
 
-      <div className="section stack-2">
-        <h2 className="t-section-header">Whose reports come first</h2>
-        <p className="t-body ink-secondary">Used when you read reports about a meal.</p>
-        <ReportOrderPicker value={account.reportOrder} onChange={setReportOrder} />
-        <p className="t-caption ink-secondary">Changes save as soon as you tap.</p>
-      </div>
+          <div className="section stack-2">
+            <h2 className="t-section-header">Whose reports come first</h2>
+            <ReportOrderPicker value={account.reportOrder} onChange={setReportOrder} />
+          </div>
+        </>
+      )}
 
       <div className="band" />
 
@@ -78,9 +76,6 @@ export default function Settings() {
             {alert.label}
           </Checkbox>
         ))}
-        <p className="t-caption ink-secondary">
-          Changes save as soon as you tap. This prototype doesn't send alerts.
-        </p>
       </div>
 
       <div className="band" />
@@ -90,7 +85,7 @@ export default function Settings() {
         {confirmReset ? (
           <>
             <p className="t-body">
-              This resets your saved meals, follows, report order and alerts to the examples.
+              This resets your saved meals, follows, {NAMES_TYPES && 'report order '}and alerts to the examples.
             </p>
             <div className="row">
               <button

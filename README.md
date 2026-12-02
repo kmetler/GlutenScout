@@ -4,7 +4,7 @@
 
 GlutenScout helps people with celiac disease and gluten sensitivity find meals they can trust. Instead of rating a restaurant overall, the gluten-free community reports on individual dishes: how the kitchen prepared them, when that was last checked, and who checked it.
 
-This repo is a **low-fidelity prototype** for IS 551 (UX Design). All restaurants, meals, reviews and dates are made-up examples.
+This repo is a **prototype** for IS 551 (UX Design). All restaurants, meals, reviews and dates are made-up examples.
 
 ## The idea
 
@@ -35,7 +35,7 @@ Then open the address it prints, usually **http://localhost:5173**. The page rel
 Tips for looking around:
 
 - The app is laid out for a phone. In Chrome, press `F12` and then `Ctrl+Shift+M` (`Cmd+Shift+M` on Mac) to view it at phone size.
-- The "low-fidelity prototype" notice appears only on your first visit. Tap the gray strip at the top of Home to see it again.
+- The "This is a prototype" notice appears only on your first visit. Tap the gray strip at the top of Home to see it again.
 - The moon icon on Home switches between light and dark theme. Every screen must work in both.
 - **Home → Component reference** shows every shared component with example data. Look there before building anything new.
 

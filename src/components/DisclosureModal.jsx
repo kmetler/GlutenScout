@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import Button from './Button.jsx'
 
-// Lo-fi disclosure: shown once on first load, reopened from the notice on Home.
+// Prototype disclosure: shown once on first load, reopened from the notice on Home.
 export default function DisclosureModal({ onClose }) {
   const buttonRef = useRef(null)
 
@@ -16,15 +16,15 @@ export default function DisclosureModal({ onClose }) {
     <div className="modal-scrim">
       <div className="modal" role="dialog" aria-modal="true" aria-labelledby="disclosure-title">
         <h2 id="disclosure-title" className="t-section-header">
-          This is a low-fidelity prototype
+          This is a prototype
         </h2>
         <p className="t-body">
-          GlutenScout is a student research project, not a finished app. We built this rough
-          version to test whether the idea works before we polish how it looks.
+          GlutenScout is a student research project, not a finished app. We built it to test
+          whether the idea works.
         </p>
         <ul className="modal__list t-body">
           <li>Restaurants, meals, reviews and dates are made-up examples.</li>
-          <li>Photos are gray boxes and some buttons don't do anything yet.</li>
+          <li>Photos are illustrative, and some buttons don't do anything yet.</li>
           <li>Please don't use anything here to decide what to eat.</li>
         </ul>
         <div className="notice t-body">
