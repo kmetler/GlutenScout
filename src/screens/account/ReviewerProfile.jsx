@@ -1,5 +1,5 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
-import { Button, ReportStatus, ReviewerTag, ScreenHeader, StarRating } from '../../components'
+import { Button, Icon, ReportStatus, ReviewerTag, ScreenHeader, StarRating } from '../../components'
 import { findMeal } from '../../data/sample.js'
 import { useStore } from '../../data/store.jsx'
 import { NAMES_TYPES } from '../../data/variant.js'
@@ -35,29 +35,25 @@ export default function ReviewerProfile() {
           isVerifier={reviewer.verifier}
         />
         <Button
+          variant={following ? 'secondary' : 'primary'}
           aria-pressed={following}
           onClick={() => toggleFollow(reviewer.id)}
         >
-          {following ? 'Following · tap to unfollow' : `Follow ${firstName}`}
+          {following ? (
+            <>
+              <Icon name="check" />
+              Following
+            </>
+          ) : (
+            `Follow ${firstName}`
+          )}
         </Button>
-        <p className="t-caption ink-secondary">
-          {following
-            ? `You're following ${firstName}. They're at the top of your `
-            : `Follow ${firstName} to keep them at the top of your `}
-          <Link className="link" to="/account/community">
-            Community list
-          </Link>
-          .
-        </p>
       </div>
 
       <div className="band" />
 
       <div className="section">
-        <div className="stack-2">
-          <h2 className="t-section-header">Reports</h2>
-          <p className="t-caption ink-secondary">Only meals in this prototype are shown.</p>
-        </div>
+        <h2 className="t-section-header">Reports</h2>
         {theirReports.map((report) => {
           const meal = findMeal(report.mealId)
           const { status, matches, matchVotes } = statusOf(report)

@@ -98,9 +98,6 @@ export default function PracticeDetail() {
           <div className="stack-2">
             <h3 className="t-card-header">What diners reported</h3>
             <p className="t-body"><ReviewerTally tally={tally} /></p>
-            {!row.items.length && (
-              <p className="t-caption ink-secondary">Only summary counts are available for these reports.</p>
-            )}
           </div>
         )}
         {(!hasTally || row.items.length > 0) && (
@@ -140,12 +137,12 @@ export default function PracticeDetail() {
           {hasTally || row.items.length ? 'Ask the restaurant yourself' : 'Nobody has reported on this yet'}
         </h2>
         <p className="t-body">“{practice.question}”</p>
-        <Button block to={`/contribute/call/${meal.id}`}>
+        <Button variant="primary" block to={`/contribute/call/${meal.id}`}>
           <Icon name="phone" />
-          Open the call-ahead script
+          Call ahead
         </Button>
         <Button block to={`/contribute/report/meal?meal=${meal.id}`}>
-          Saw it yourself? Write a report
+          Write a report
         </Button>
       </div>
     </>

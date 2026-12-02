@@ -62,9 +62,7 @@ export default function CallResult() {
             </FilterChip>
           ))}
         </FilterChips>
-        <p className="t-caption ink-secondary">
-          Only you can decide. This choice isn't saved or shared.
-        </p>
+        <p className="t-caption ink-secondary">Only you can decide.</p>
       </div>
 
       <div className="band" />
@@ -73,8 +71,7 @@ export default function CallResult() {
         <h2 className="t-section-header">Share what they told you</h2>
         <ReportClaims claims={claims} />
         <Notice>
-          This is saved as a <b>Restaurant</b> report — what staff said, not what a diner saw. It
-          stays Pending until verifiers confirm it on a visit.
+          Saved as a <b>Restaurant</b> report: what staff said, not what a diner saw.
         </Notice>
       </div>
 

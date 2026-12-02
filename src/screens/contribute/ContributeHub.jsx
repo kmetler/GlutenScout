@@ -1,8 +1,15 @@
 import { useState } from 'react'
-import { Button, ListRow, ScreenHeader } from '../../components'
+import { Link } from 'react-router-dom'
+import { Button, Illustration, ListRow, ScreenHeader } from '../../components'
+import { uiImage } from '../../data/images.js'
 import { findMeal } from '../../data/sample.js'
 import { useStore } from '../../data/store.jsx'
+import { ReportRow } from './shared.jsx'
 
+const PREVIEW_REPORTS = 3
+
+// Everything a diner gives back lives here: writing reports, the reports you wrote, and
+// checking other people's. Calling ahead lives on the meal page, where the question comes up.
 export default function ContributeHub() {
   const { state, actions, statusOf } = useStore()
   const [confirmDiscard, setConfirmDiscard] = useState(false)
@@ -12,23 +19,17 @@ export default function ContributeHub() {
   const waiting = reports.filter(
     (r) => r.author !== 'me' && r.claims.length > 0 && statusOf(r).status !== 'confirmed',
   ).length
-  const mine = reports.filter((r) => r.author === 'me').length
+  const mine = reports.filter((r) => r.author === 'me')
 
   return (
     <>
       <ScreenHeader title="Contribute" back={false} />
 
       <div className="section stack-3">
+        <Illustration src={uiImage('contribute-hero')} size="sm" />
         <h2 className="t-section-header">Help others eat out with confidence</h2>
-        <p className="t-body ink-secondary">
-          Share what you saw in the kitchen, call ahead when you're unsure, and check other
-          people's reports against your own visits.
-        </p>
-        <Button variant="primary" block to="/contribute/report/meal">
-          Write a report
-        </Button>
 
-        {draftMeal && (
+        {draftMeal ? (
           <div className="notice t-body">
             <div className="grow stack-2">
               <p>
@@ -53,48 +54,60 @@ export default function ContributeHub() {
                 </div>
               ) : (
                 <div className="row row--wrap">
-                  <Button to="/contribute/report/practices">Continue report</Button>
+                  <Button variant="primary" to="/contribute/report/practices">
+                    Continue report
+                  </Button>
                   <button type="button" className="text-btn" onClick={() => setConfirmDiscard(true)}>
-                    Discard draft
+                    Discard
                   </button>
                 </div>
               )}
             </div>
           </div>
+        ) : (
+          <Button variant="primary" block to="/contribute/report/meal">
+            Write a report
+          </Button>
+        )}
+      </div>
+
+      <div className="band" />
+
+      <div className="section stack-2">
+        <div className="row row--between">
+          <h2 className="t-section-header">Your reports</h2>
+          {mine.length > PREVIEW_REPORTS && (
+            <Link className="text-btn" to="/contribute/mine">
+              See all {mine.length}
+            </Link>
+          )}
+        </div>
+        {mine.length > 0 ? (
+          <div>
+            {mine.slice(0, PREVIEW_REPORTS).map((r) => (
+              <ReportRow key={r.id} report={r} />
+            ))}
+          </div>
+        ) : (
+          <p className="t-body ink-secondary">No reports yet.</p>
         )}
       </div>
 
       <div className="band" />
 
       <div className="section">
-        <nav aria-label="Contribute">
-          <ListRow
-            to="/contribute/call"
-            icon="phone"
-            title="Call ahead"
-            detail="A question script for the restaurant, built from what's unclear"
-          />
+        <nav aria-label="Check reports">
           <ListRow
             to="/contribute/review"
             icon="check"
             title="Review reports"
-            detail={`${waiting} waiting for matches or in conflict`}
-          />
-          <ListRow
-            to="/contribute/mine"
-            icon="bookmark"
-            title="My reports"
-            detail={mine ? `${mine} submitted` : 'Nothing submitted yet'}
+            detail={`${waiting} waiting`}
           />
           <ListRow
             to="/contribute/verifier"
             icon="person"
-            title="Become a verifier"
-            detail={
-              currentUser.isVerifier
-                ? `You're a verifier (${currentUser.reviewerType})`
-                : 'Your matches help confirm reports'
-            }
+            title={currentUser.isVerifier ? 'Verifier' : 'Become a verifier'}
+            detail={currentUser.isVerifier ? `You're a verifier (${currentUser.reviewerType})` : null}
           />
         </nav>
       </div>

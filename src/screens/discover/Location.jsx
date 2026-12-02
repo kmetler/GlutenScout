@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useGoBackTo } from '../../data/navHistory.js'
-import { Button, Icon, ScreenHeader, StepHeader, TextField } from '../../components'
+import { Button, Icon, Photo, ScreenHeader, StepHeader, TextField } from '../../components'
+import { uiImage } from '../../data/images.js'
 import { AREAS as AREA_MAP } from '../../data/sample.js'
 import { useDiscover } from './discoverStore.js'
 
@@ -46,9 +47,12 @@ export default function Location() {
 
       <div className="section stack-4">
         {inTour ? (
-          <StepHeader step={3} total={3} title="Where are you eating?">
-            We’ll show meals near this area. You can change it any time from Discover.
-          </StepHeader>
+          <>
+            <StepHeader step={3} total={3} title="Where are you eating?">
+              You can change this any time.
+            </StepHeader>
+            <Photo className="feature-photo feature-photo--wide" src={uiImage('tour-3-location')} eager />
+          </>
         ) : (
           <h2 className="t-section-header">Where are you eating?</h2>
         )}
@@ -60,7 +64,7 @@ export default function Location() {
           </span>
         </p>
 
-        <Button block onClick={() => choose('Provo, UT')}>
+        <Button variant="primary" block onClick={() => choose('Provo, UT')}>
           <Icon name="directions" />
           Use my current location
         </Button>

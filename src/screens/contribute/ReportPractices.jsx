@@ -23,7 +23,7 @@ export default function ReportPractices() {
       <ScreenHeader title={meal.name} backTo="/contribute/report/meal" />
       <div className="section stack-2">
         <StepHeader step={2} total={REPORT_STEPS} title="What did you see in the kitchen?">
-          Say how you know. What you saw yourself counts for more than what staff told you.
+          What you saw yourself counts for more than what staff told you.
         </StepHeader>
         {keys.map((key) => (
           <fieldset key={key} className="fieldset-plain summary-block">

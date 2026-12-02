@@ -38,7 +38,6 @@ export default function EditProfile() {
         <TextField
           label="Home area"
           value={location}
-          hint="Used to show reviewers and meals near you."
           onChange={(e) => setLocation(e.target.value)}
         />
         <p className="t-caption ink-secondary">

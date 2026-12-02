@@ -22,7 +22,7 @@ export default function AccountRoutes() {
       <Route path="setup/type" element={<SetupType />} />
       <Route path="setup/order" element={<SetupOrder />} />
       <Route path="setup/done" element={<SetupDone />} />
-      <Route path="saved" element={<Navigate to="/my-meals" replace />} />
+      <Route path="saved" element={<Navigate to="/saved" replace />} />
       <Route path="community" element={<Community />} />
       <Route path="community/:reviewerId" element={<ReviewerProfile />} />
       <Route path="settings" element={<Settings />} />

@@ -65,13 +65,9 @@ export default function Community() {
 
       <div className="section stack-3">
         <h2 className="t-section-header">Reviewers near {location}</h2>
-        <p className="t-body ink-secondary">
-          The people behind the reports. Each one shows how they eat gluten-free, so you can weigh
-          what they share.{' '}
-          <Link className="link" to="/discover/location">
-            Change location
-          </Link>
-        </p>
+        <Link className="link t-meta" to="/discover/location">
+          Change location
+        </Link>
         <FilterChips label="Reviewer type">
           {[ALL, ...REVIEWER_TYPES].map((t) => (
             <FilterChip key={t} selected={type === t} onClick={() => setType(t)}>

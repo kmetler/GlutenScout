@@ -22,13 +22,10 @@ export default function ReviewQueue() {
     <>
       <ScreenHeader title="Review reports" backTo="/contribute" />
       <div className="section stack-3">
-        <p className="t-body">
-          Ate at one of these places recently? Tell us if the report matches what you saw. A report
-          is confirmed when {MATCHES_NEEDED} celiac or strict gluten-free verifiers match it.
-        </p>
+        <h2 className="t-section-header">Ate at one of these places recently?</h2>
         {!state.currentUser.isVerifier && (
           <Notice>
-            Anyone can flag a conflict, but only verifiers' matches count toward confirming.{' '}
+            Only verifiers' matches count toward confirming.{' '}
             <Link className="link" to="/contribute/verifier">
               Become a verifier
             </Link>

@@ -137,7 +137,7 @@ Font: **Open Sans** (Google Fonts, weights 400/600/700/800). Fallback: `-apple-s
 
 **Screen transitions** — a new screen slides 12px and fades in over `motion-slow` (300ms ease-out); off under `prefers-reduced-motion`.
 
-**Navigation** — tab bar: Home · Discover (also active on meal pages) · My Meals · Contribute · Account.
+**Navigation** — tab bar: Home · Discover (also active on meal pages) · Saved · Contribute · Account. Saved is a photo grid of saved meals only; your own reports live in Contribute.
 
 **Page layout** — restaurant page order: photo header → name, stars, hours → `band` → SafetyProfile → `band` → call-ahead → `band` → reports. Bands (8px `band`), not bordered cards, separate sections.
 

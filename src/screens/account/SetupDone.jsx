@@ -1,5 +1,5 @@
 import { Navigate } from 'react-router-dom'
-import { Button, Icon, Notice, ReviewCard, ScreenHeader } from '../../components'
+import { Button, Icon, ReviewCard, ScreenHeader } from '../../components'
 import { formatISO, todayISO } from '../../data/dates.js'
 import { useStore, VERIFIER_TYPES } from '../../data/store.jsx'
 import { NAMES_TYPES } from '../../data/variant.js'
@@ -39,12 +39,6 @@ export default function SetupDone() {
             Reports on meals: {reportOrderLabel(account.reportOrder)}
           </p>
         )}
-        {canVerify && (
-          <Notice>
-            As a {user.reviewerType} diner, you can become a verifier and help confirm other
-            people's reports.
-          </Notice>
-        )}
       </div>
       <div className="section stack-2">
         <Button variant="primary" block to="/discover">
@@ -55,9 +49,6 @@ export default function SetupDone() {
             Become a verifier
           </Button>
         )}
-        <Button block to="/account">
-          Back to Account
-        </Button>
       </div>
     </>
   )

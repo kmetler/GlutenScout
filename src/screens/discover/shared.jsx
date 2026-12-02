@@ -81,7 +81,7 @@ export function DiscoverTop({ view = 'meals' }) {
   return (
     <>
       <div className="discover-top">
-        <h1 className="t-section-header">Find meals you can check before you go</h1>
+        <h1 className="t-section-header">Find gluten-free meals</h1>
       </div>
       <div className="discover-search">
         <SearchLink hero />

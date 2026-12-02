@@ -1,11 +1,16 @@
 import { Link } from 'react-router-dom'
 import Icon from './Icon.jsx'
+import Photo from './Photo.jsx'
 
 // Tappable row: section links, settings, help topics.
-export default function ListRow({ to, icon, title, detail }) {
+// image: optional photo URL shown as a small thumbnail instead of the icon (null shows the
+//   gray placeholder, so rows in one list stay lined up).
+export default function ListRow({ to, icon, image, title, detail }) {
   return (
     <Link className="list-row" to={to}>
-      {icon && (
+      {image !== undefined ? (
+        <Photo className="list-row__photo" src={image} />
+      ) : icon && (
         <span className="list-row__icon">
           <Icon name={icon} size={22} />
         </span>

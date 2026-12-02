@@ -1,5 +1,6 @@
 import { Navigate, useParams } from 'react-router-dom'
-import { Button, Icon, Notice, ScreenHeader } from '../../components'
+import { Button, Icon, Photo, ScreenHeader } from '../../components'
+import { restaurantPhoto } from '../../data/images.js'
 import { findRestaurant, mealsAt } from '../../data/sample.js'
 import { useDiscover, useDistance } from './discoverStore.js'
 import { sortMeals } from './evidence.js'
@@ -19,9 +20,13 @@ export default function RestaurantDetail() {
       <ScreenHeader title={restaurant.name} fallbackTo="/discover/restaurants" />
 
       <div className="section stack-2">
-        <div className="tour-art" aria-hidden="true">
-          <Icon name="image" size={28} />
-        </div>
+        <Photo
+          className="feature-photo feature-photo--wide"
+          src={restaurantPhoto(restaurant.id)}
+          alt={`At ${restaurant.name}`}
+          iconSize={28}
+          eager
+        />
         <h2 className="t-business-name">{restaurant.name}</h2>
         <p className="t-meta ink-secondary">
           {restaurant.cuisine} · {distance(restaurant)} · {restaurant.address}
@@ -43,10 +48,6 @@ export default function RestaurantDetail() {
 
       <div className="section stack-3">
         <h2 className="t-section-header">Meals with reports</h2>
-        <Notice>
-          There’s no overall score for {restaurant.name}. Each meal below shows what diners
-          confirmed in the kitchen and when.
-        </Notice>
         <div>
           {list.map((meal) => (
             <MealResult key={meal.id} meal={meal} />
@@ -57,7 +58,7 @@ export default function RestaurantDetail() {
       <div className="band" />
 
       <div className="section stack-3">
-        <h2 className="t-card-header">Ate something here that isn’t listed, or saw something different?</h2>
+        <h2 className="t-card-header">Ate something here?</h2>
         <Button to="/contribute/report/meal">Write a report</Button>
       </div>
     </>

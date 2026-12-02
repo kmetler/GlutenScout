@@ -18,8 +18,7 @@ export default function ReportRating() {
       <ScreenHeader title={meal.name} backTo="/contribute/report/visit" />
       <div className="section stack-4">
         <StepHeader step={4} total={REPORT_STEPS} title="How was the food?">
-          Optional. Stars rate the food only — the kitchen practices you reported carry the
-          gluten information.
+          Optional. Stars rate the food, not how gluten is handled.
         </StepHeader>
         <div className="stack-2">
           <StarInput value={draft.rating} onChange={(rating) => actions.updateDraft({ rating })} />
@@ -30,7 +29,8 @@ export default function ReportRating() {
         <TextArea
           label="Anything else people should know?"
           placeholder="What you ordered, what you asked, what staff did…"
-          hint="Optional. Describe what happened, not whether it's safe."
+          placeholder="What did you see in the kitchen?"
+          hint="Optional"
           maxLength={500}
           value={draft.notes}
           onChange={(e) => actions.updateDraft({ notes: e.target.value })}

@@ -1,4 +1,5 @@
-import { ActionBar, Button, PrecautionBadge, ScreenHeader, StarRating, StepHeader } from '../../components'
+import { ActionBar, Button, Photo, PrecautionBadge, ScreenHeader, StarRating, StepHeader } from '../../components'
+import { uiImage } from '../../data/images.js'
 import { SkipTour } from './TourWelcome.jsx'
 
 // Tour step 2 of 3: how to read the badges people will see on every meal.
@@ -44,8 +45,9 @@ export default function TourEvidence() {
 
       <div className="section stack-4">
         <StepHeader step={2} total={3} title="How to read the evidence">
-          Every meal shows badges like these, plus the date it was last verified.
+          Every meal shows badges like these, with the date it was last verified.
         </StepHeader>
+        <Photo className="feature-photo feature-photo--wide" src={uiImage('tour-2-evidence')} eager />
         <BadgeGuide />
       </div>
 

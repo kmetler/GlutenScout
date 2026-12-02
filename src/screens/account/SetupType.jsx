@@ -23,8 +23,7 @@ export default function SetupType() {
       <ScreenHeader title="Set up profile" backTo="/account/setup" />
       <div className="section stack-4">
         <StepHeader step={2} total={SETUP_STEPS} title="How do you eat gluten-free?">
-          This tag sits next to your name on every report. Diners told us they weigh a report
-          differently depending on who wrote it.
+          Shown next to your name on every report.
         </StepHeader>
         <ReviewerTypePicker value={type} onChange={setType} />
         {user.reviewerType ? (

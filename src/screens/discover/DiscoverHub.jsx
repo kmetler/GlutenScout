@@ -89,18 +89,17 @@ export default function DiscoverHub() {
           results.map((meal) => <MealResult key={meal.id} meal={meal} />)
         ) : nearby === 0 ? (
           <div className="stack-3">
-            <p className="t-body ink-secondary">
-              Nobody has reported on meals near {discover.location} yet.
-            </p>
-            <Button to="/discover/location">Change location</Button>
+            <p className="t-body ink-secondary">No meals reported near {discover.location} yet.</p>
+            <Button variant="primary" to="/discover/location">
+              Change location
+            </Button>
           </div>
         ) : (
           <div className="stack-3">
-            <p className="t-body ink-secondary">
-              No meals match all of these filters. Try a wider distance or fewer required
-              practices.
-            </p>
-            <Button onClick={clearFilters}>Clear filters</Button>
+            <p className="t-body ink-secondary">No meals match these filters.</p>
+            <Button variant="primary" onClick={clearFilters}>
+              Clear filters
+            </Button>
           </div>
         )}
       </div>

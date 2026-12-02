@@ -114,11 +114,10 @@ export default function Search() {
             ))}
             {mealHits.length === 0 && (
               <p className="t-body ink-secondary">
-                No meals near {discover.location} match. Check the spelling, try a dish or restaurant name, or{' '}
+                No meals near {discover.location} match.{' '}
                 <Link className="link" to="/discover">
-                  browse all meals
+                  Browse all meals
                 </Link>
-                .
               </p>
             )}
           </div>

@@ -80,8 +80,7 @@ export default function CallScript() {
           Call {meal.restaurant}
         </a>
         <p className="t-caption ink-secondary">
-          Tip: say you're ordering for someone with celiac disease. Tap answers as you go — they're
-          kept if you leave this screen.
+          Tip: say you're ordering for someone with celiac disease.
         </p>
       </div>
 

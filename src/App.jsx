@@ -8,7 +8,7 @@ import DiscoverRoutes from './screens/discover/index.jsx'
 import MealRoutes from './screens/meals/index.jsx'
 import ContributeRoutes from './screens/contribute/index.jsx'
 import AccountRoutes from './screens/account/index.jsx'
-import MyMeals from './screens/account/MyMeals.jsx'
+import SavedMeals from './screens/account/SavedMeals.jsx'
 import { SECTIONS } from './screens/sections.js'
 import { readStored, writeStored } from './data/storage.js'
 import { recordEntry } from './data/navHistory.js'
@@ -83,7 +83,8 @@ export default function App() {
               element={SECTION_SCREENS[section.to] ?? <SectionPlaceholder section={section} />}
             />
           ))}
-          <Route path="/my-meals" element={<MyMeals />} />
+          <Route path="/saved" element={<SavedMeals />} />
+          <Route path="/my-meals" element={<Navigate to="/saved" replace />} />
           <Route path="/styleguide" element={<StyleGuide />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

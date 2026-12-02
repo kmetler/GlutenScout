@@ -1,16 +1,6 @@
 import { useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router-dom'
-import {
-  ActionBar,
-  Button,
-  ConfirmDialog,
-  Icon,
-  Notice,
-  ReportStatus,
-  ReviewCard,
-  ReviewerTag,
-  ScreenHeader,
-} from '../../components'
+import { ActionBar, Button, ConfirmDialog, Icon, ReportStatus, ReviewCard, ReviewerTag, ScreenHeader } from '../../components'
 import { findMeal } from '../../data/sample.js'
 import { useStore, VERIFIER_TYPES } from '../../data/store.jsx'
 import { NAMES_TYPES } from '../../data/variant.js'
@@ -68,7 +58,6 @@ export default function ReviewReport() {
   if (isMine) {
     actionArea = (
       <div className="stack-2">
-        <Notice>This is your report. Verifiers who eat here will compare it with their visit.</Notice>
         <button type="button" className="text-btn" onClick={() => setConfirmDelete(true)}>
           Delete this report
         </button>
@@ -168,7 +157,7 @@ export default function ReviewReport() {
           cancelLabel="No, keep it"
           onConfirm={() => {
             actions.deleteReport(report.id)
-            navigate('/my-meals', { replace: true })
+            navigate('/contribute/mine', { replace: true })
           }}
           onCancel={() => setConfirmDelete(false)}
         >

@@ -1,5 +1,6 @@
 import { Navigate, useSearchParams } from 'react-router-dom'
-import { ActionBar, Button, Icon, ReportStatus, ScreenHeader } from '../../components'
+import { ActionBar, Button, Icon, Illustration, ReportStatus, ScreenHeader } from '../../components'
+import { uiImage } from '../../data/images.js'
 import { findMeal } from '../../data/sample.js'
 import { MATCHES_NEEDED, useStore } from '../../data/store.jsx'
 import { ReportClaims } from './shared.jsx'
@@ -18,6 +19,7 @@ export default function ReportSubmitted() {
     <>
       <ScreenHeader title="Report submitted" backTo="/contribute" />
       <div className="section stack-4">
+        <Illustration src={uiImage('report-submitted')} size="sm" />
         <div className="stack-2">
           <h2 className="success-title t-section-header">
             <Icon name="check" size={22} />
@@ -33,19 +35,12 @@ export default function ReportSubmitted() {
 
       <div className="band" />
 
-      <div className="section stack-3">
+      <div className="section stack-2">
         <h2 className="t-section-header">What happens next</h2>
-        <ol className="list-numbered t-body stack-2">
-          <li>Verifiers who have eaten there compare it with their own visit.</li>
-          <li>
-            Once {MATCHES_NEEDED} celiac or strict gluten-free verifiers say it matches, it shows as
-            Confirmed on the meal.
-          </li>
-          <li>
-            If someone saw something different, it's marked as a conflict and our moderation team
-            checks the details. Both reports stay visible.
-          </li>
-        </ol>
+        <p className="t-body">
+          Once {MATCHES_NEEDED} celiac or strict gluten-free verifiers say it matches their visit,
+          it shows as Confirmed.
+        </p>
       </div>
 
       {/* A clear next step, so the flow doesn't end here. */}
@@ -53,8 +48,8 @@ export default function ReportSubmitted() {
         <Button variant="primary" block to={`/meals/${meal.id}`}>
           See it on the meal
         </Button>
-        <Button block to="/my-meals">
-          See my reports
+        <Button block to="/contribute">
+          Back to Contribute
         </Button>
       </ActionBar>
     </>

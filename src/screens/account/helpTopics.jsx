@@ -206,7 +206,7 @@ const ALL_TOPICS = [
     body: (
       <>
         <p>
-          GlutenScout is a low-fidelity student prototype. Restaurants, meals, people, reviews and
+          GlutenScout is a student prototype. Restaurants, meals, people, reviews and
           dates are made-up examples. Please don't use anything here to decide what to eat.
         </p>
         <p>

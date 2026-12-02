@@ -104,7 +104,7 @@ export default function SafetyCheck({ meal, reports, votes }) {
       </ul>
 
       {needsCall && (
-        <Button block to={`/contribute/call/${meal.id}`}>
+        <Button variant="primary" block to={`/contribute/call/${meal.id}`}>
           <Icon name="phone" />
           Call ahead
         </Button>

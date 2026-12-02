@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom'
 import Icon from './Icon.jsx'
+import Photo from './Photo.jsx'
+import { mealPhoto } from '../data/images.js'
 import StarRating from './StarRating.jsx'
 import PrecautionBadge from './PrecautionBadge.jsx'
 import { ReviewerTag } from './ReviewCard.jsx'
@@ -28,9 +30,7 @@ export default function MealCard({
   if (compact) {
     return (
       <Link className="meal-card meal-card--compact" to={to}>
-        <div className="meal-card__photo" aria-hidden="true">
-          <Icon name="image" size={22} />
-        </div>
+        <Photo className="meal-card__photo" src={mealPhoto(meal.id, 'thumb')} />
         <div className="meal-card__main">
           <h3 className="t-card-header">{meal.name}</h3>
           <p className="t-meta ink-secondary">{meal.restaurant}</p>
@@ -44,9 +44,7 @@ export default function MealCard({
 
   return (
     <Link className="meal-card" to={to}>
-      <div className="meal-card__photo" aria-hidden="true">
-        <Icon name="image" size={22} />
-      </div>
+      <Photo className="meal-card__photo" src={mealPhoto(meal.id, 'thumb')} />
       <div className="meal-card__main">
         <h3 className="t-card-header">{meal.name}</h3>
         <p className="t-meta ink-secondary">

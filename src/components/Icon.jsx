@@ -43,6 +43,12 @@ const PATHS = {
     </>
   ),
   bookmark: <path d="M6 3h12v18l-6-4-6 4z" />,
+  edit: (
+    <>
+      <path d="M4 20h4L19 9l-4-4L4 16z" />
+      <path d="M13.5 6.5l4 4" />
+    </>
+  ),
   share: (
     <>
       <path d="M12 15V3M8 7l4-4 4 4" />
